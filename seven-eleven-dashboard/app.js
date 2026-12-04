@@ -81,10 +81,17 @@ function renderProducts() {
     link.className = "product-card";
     link.href = "product.html?id=" + index;
 
-    const placeholder = document.createElement("div");
-    placeholder.className = "no-photo";
-    placeholder.textContent = "Product photo";
-    link.appendChild(placeholder);
+    if (productPhotos[item[1]]) {
+      const img = document.createElement("img");
+      img.src = productPhotos[item[1]];
+      img.alt = item[1];
+      link.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "no-photo";
+      placeholder.textContent = "Product photo";
+      link.appendChild(placeholder);
+    }
 
     const h = document.createElement("h3");
     h.textContent = item[1];

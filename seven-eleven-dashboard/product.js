@@ -17,10 +17,18 @@
 
   detail.innerHTML = "";
 
-  const photo = document.createElement("div");
-  photo.className = "product-photo";
-  photo.textContent = "Product photo";
-  detail.appendChild(photo);
+  if (productPhotos[item[1]]) {
+    const img = document.createElement("img");
+    img.className = "product-photo";
+    img.src = productPhotos[item[1]];
+    img.alt = item[1];
+    detail.appendChild(img);
+  } else {
+    const photo = document.createElement("div");
+    photo.className = "product-photo";
+    photo.textContent = "Product photo";
+    detail.appendChild(photo);
+  }
 
   const h = document.createElement("h2");
   h.textContent = item[1];
