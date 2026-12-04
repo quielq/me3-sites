@@ -1,4 +1,4 @@
-// Draws the dashboard tables from data.js with filtering and sorting.
+// Draws the dashboard from data.js: stat cards, reorder product cards, and tables.
 
 function fmt(n) {
   return typeof n === "number" ? n.toLocaleString("en-PH", { maximumFractionDigits: 2 }) : n;
@@ -43,43 +43,26 @@ function enableSorting(table, rows, onChange) {
 }
 
 // Stat cards
-document.getElementById("stat-branches").textContent = branches.length;
 document.getElementById("stat-categories").textContent = categories.length;
 document.getElementById("stat-reorder").textContent = reorderItems.length;
 
-// Branches: filter by text and region, sort by column
-const branchTable = document.getElementById("branch-table");
-const branchFilter = document.getElementById("branch-filter");
-const islandFilter = document.getElementById("island-filter");
-
-// Region is the last word group inside parentheses, e.g. "Ilocos" from "Urdaneta (Ilocos)".
-function regionOf(cityRegion) {
-  const m = cityRegion.match(/\(([^)]+)\)\s*$/);
-  return m ? m[1] : "";
-}
-const regions = Array.from(new Set(branches.map(function (b) { return regionOf(b[3]); }))).sort();
-regions.forEach(function (r) {
-  const opt = document.createElement("option");
-  opt.value = r;
-  opt.textContent = r;
-  islandFilter.appendChild(opt);
+// Product cards: one per reorder item. Text only until a verified photo is added.
+const grid = document.getElementById("product-grid");
+reorderItems.forEach(function (item) {
+  const card = document.createElement("div");
+  card.className = "product-card";
+  const placeholder = document.createElement("div");
+  placeholder.className = "no-photo";
+  placeholder.textContent = "Photo not yet verified";
+  card.appendChild(placeholder);
+  const h = document.createElement("h3");
+  h.textContent = item[1];
+  const p = document.createElement("p");
+  p.textContent = item[2] + " · " + item[3] + " · Qty " + item[4] + " (reorder at " + item[5] + ")";
+  card.appendChild(h);
+  card.appendChild(p);
+  grid.appendChild(card);
 });
-
-function renderBranches() {
-  const q = branchFilter.value.trim().toLowerCase();
-  const region = islandFilter.value;
-  const filtered = branches.filter(function (b) {
-    const text = b.join(" ").toLowerCase();
-    return (!q || text.indexOf(q) !== -1) && (!region || regionOf(b[3]) === region);
-  });
-  fillTable(branchTable, filtered);
-}
-
-// Sort the full array so filters keep the chosen order.
-enableSorting(branchTable, branches, renderBranches);
-branchFilter.addEventListener("input", renderBranches);
-islandFilter.addEventListener("change", renderBranches);
-renderBranches();
 
 // Category table: plain sort
 const categoryTable = document.getElementById("category-table");
