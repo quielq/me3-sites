@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Inventory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Full Inventory</h1>
+  <p class="note"><a href="index.html" style="color:#fff">Back to dashboard</a></p>
+</header>
+
+<section>
+  <div class="controls">
+    <input type="search" id="inv-search" placeholder="Search SKU, product, brand, or supplier">
+    <select id="inv-category"><option value="">All categories</option></select>
+    <select id="inv-status"><option value="">All statuses</option></select>
+  </div>
+  <p class="note" id="inv-count"></p>
+  <div class="table-wrap">
+    <table id="inv-table">
+      <thead>
+        <tr>
+          <th data-key="0">SKU</th>
+          <th data-key="1">Product</th>
+          <th data-key="2">Category</th>
+          <th data-key="3">Brand</th>
+          <th data-key="4">Supplier</th>
+          <th data-key="5">Price (PHP)</th>
+          <th data-key="6">Qty</th>
+          <th data-key="7">Reorder Point</th>
+          <th data-key="8">Stock Value (PHP)</th>
+          <th data-key="9">Sold 30d</th>
+          <th data-key="10">Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>7-Eleven Store Inventory workbook, Inventory sheet, all 1,555 rows.</li>
+  </ul>
+</section>
+
+<script src="inventory.js"></script>
+<script src="inventory-app.js"></script>
+</body>
+</html>

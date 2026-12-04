@@ -22,6 +22,14 @@ header { background: #0b6e4f; color: #fff; padding: 16px; }
 .product-detail table { background: #fff; border-radius: 8px; width: 100%; }
 .product-detail th, .product-detail td { white-space: normal; }
 .product-card h3 { font-size: 0.95rem; margin: 8px 10px 4px; }
+.pagelinks { margin: 12px 0; }
+.pagelinks a { display: inline-block; background: #00703c; color: #fff; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.pagelinks a:hover { background: #005a30; }
+#inv-table td, #inv-table th { font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .controls { flex-direction: column; }
+  .controls input, .controls select { width: 100%; }
+}
 .product-card p { font-size: 0.82rem; color: #5a6878; margin: 0 10px; }
 header h1 { margin: 0 0 4px; font-size: 1.5rem; }
 header .note { margin: 0; font-size: 0.85rem; opacity: 0.9; }
