@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7-Eleven Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>7-Eleven Dashboard</h1>
+  <p class="note">Branch list is marked fictional in the source document.</p>
+</header>
+
+<section class="cards">
+  <div class="card"><span class="label">Branches</span><span class="value" id="stat-branches"></span></div>
+  <div class="card"><span class="label">Categories</span><span class="value" id="stat-categories"></span></div>
+  <div class="card"><span class="label">Reorder items</span><span class="value" id="stat-reorder"></span></div>
+</section>
+
+<section>
+  <h2>Branches</h2>
+  <div class="controls">
+    <input type="search" id="branch-filter" placeholder="Search name, code, city, or manager">
+    <select id="island-filter">
+      <option value="">All regions</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table id="branch-table">
+      <thead>
+        <tr>
+          <th data-key="0">#</th>
+          <th data-key="1">Branch Name</th>
+          <th data-key="2">Store Code</th>
+          <th data-key="3">City / Region</th>
+          <th data-key="4">Branch Manager</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Stock by Category</h2>
+  <div class="table-wrap">
+    <table id="category-table">
+      <thead>
+        <tr>
+          <th data-key="0">Category</th>
+          <th data-key="1">SKUs</th>
+          <th data-key="2">Units</th>
+          <th data-key="3">Stock Value (PHP)</th>
+          <th data-key="4">Revenue 30d (PHP)</th>
+          <th data-key="5">Out of Stock</th>
+          <th data-key="6">Reorder</th>
+          <th data-key="7">Expiring 30d</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>Reorder Report</h2>
+  <div class="table-wrap">
+    <table id="reorder-table">
+      <thead>
+        <tr>
+          <th data-key="0">SKU</th>
+          <th data-key="1">Product</th>
+          <th data-key="2">Category</th>
+          <th data-key="3">Supplier</th>
+          <th data-key="4">Total Qty</th>
+          <th data-key="5">Reorder Point</th>
+          <th data-key="6">Suggested Qty</th>
+          <th data-key="7">Est. Cost (PHP)</th>
+          <th data-key="8">Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sources">
+  <h2>Sources</h2>
+  <ul>
+    <li>7-Eleven Branch Directory, table two (88 branches; marked fictional in the document).</li>
+    <li>7-Eleven Store Inventory workbook, Categories sheet.</li>
+    <li>7-Eleven Store Inventory workbook, Reorder Report sheet.</li>
+    <li>Public context, web: Philippine Seven Corporation 2025 reports, about 4,491 stores nationwide (Inquirer and Adobo Magazine).</li>
+  </ul>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
