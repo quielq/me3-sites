@@ -62,6 +62,40 @@
 </section>
 
 <section>
+  <h2>Category Metrics</h2>
+  <div class="controls">
+    <select id="metric-category">
+      <option value="">All categories</option>
+    </select>
+    <select id="metric-sort">
+      <option value="category">Sort: Category A to Z</option>
+      <option value="stock_value_php">Sort: Stock value</option>
+      <option value="units_sold_30d">Sort: Units sold 30d</option>
+      <option value="reorder_skus">Sort: Reorder SKUs</option>
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table id="metric-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>SKU Count</th>
+          <th>Total Units</th>
+          <th>Stock Value (PHP)</th>
+          <th>Avg Price (PHP)</th>
+          <th>Avg Margin %</th>
+          <th>Units Sold 30d</th>
+          <th>Shared SKUs</th>
+          <th>Exclusive SKUs</th>
+          <th>Reorder SKUs</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
   <h2>Reorder Report</h2>
   <div class="table-wrap">
     <table id="reorder-table">
@@ -88,12 +122,15 @@
   <ul>
     <li>7-Eleven Store Inventory workbook, Categories sheet.</li>
     <li>7-Eleven Store Inventory workbook, Reorder Report sheet.</li>
+    <li>Mighty Mart Inventory workbook, Categories sheet (shared and exclusive SKU counts).</li>
     <li>Logo, web: 7-Eleven logo from Wikimedia Commons.</li>
   </ul>
 </section>
 
 <script src="data.js"></script>
 <script src="photos.js"></script>
+<script src="category-metrics.js"></script>
+<script src="metrics-app.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
